@@ -3,6 +3,10 @@ plugins {
     `maven-publish`
 }
 
+dependencies {
+    api(platform(libs.kotlin.bom))
+}
+
 android {
     namespace = "com.badmanners.murglar.plugin"
 

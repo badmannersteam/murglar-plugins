@@ -1,6 +1,8 @@
 @file:Suppress("UnstableApiUsage")
 
 plugins {
+    alias(libs.plugins.kotlin) apply false
+    alias(libs.plugins.android.library.plugin) apply false
     alias(libs.plugins.buildconfig)
 }
 

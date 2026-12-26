@@ -7,6 +7,8 @@ plugins {
 }
 
 dependencies {
+    api(platform(libs.kotlin.bom))
+
     api(libs.kotlin.stdlib)
     api(libs.kotlinx.coroutines)
     api(libs.kotlinx.json)
