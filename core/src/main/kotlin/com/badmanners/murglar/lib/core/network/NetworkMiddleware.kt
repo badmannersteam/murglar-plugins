@@ -22,6 +22,7 @@ interface NetworkMiddleware {
      * Returns cookie with passed name for passed domain if exists.
      *
      * @param domain without schema and trailing dot
+     * @param name cookie name
      */
     fun getCookie(domain: String, name: String): HttpCookie?
 
@@ -36,6 +37,14 @@ interface NetworkMiddleware {
      * @param cookie [HttpCookie.getDomain] may contains trailing dot
      */
     fun addCookie(cookie: HttpCookie)
+
+    /**
+     * Removes cookie with passed name for passed domain if exists.
+     *
+     * @param domain without schema and trailing dot
+     * @param name cookie name
+     */
+    fun removeCookie(domain: String, name: String)
 
     /**
      * Clears all cookies from cookie store for passed domain.
