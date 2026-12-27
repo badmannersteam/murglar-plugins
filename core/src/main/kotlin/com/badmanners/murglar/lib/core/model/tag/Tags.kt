@@ -49,7 +49,7 @@ data class Tags(
      * In 0..1 range, e.g. 0.98765.
      */
     val peak: Double? = null,
-    val bpm: String? = null,
+    val bpm: Int? = null,
     val url: String? = null,
     val mediaId: String,
     /**
@@ -131,7 +131,7 @@ data class Tags(
         get() = peak != null
 
     val hasBpm: Boolean
-        get() = !bpm.isNullOrEmpty()
+        get() = bpm != null
 
     val hasUrl: Boolean
         get() = !url.isNullOrEmpty()
@@ -170,7 +170,7 @@ data class Tags(
         var barcode: String? = null,
         var gain: String? = null,
         var peak: Double? = null,
-        var bpm: String? = null,
+        var bpm: Int? = null,
         var url: String? = null,
         var mediaId: String? = null,
         var fileAlreadyTagged: Boolean = false
