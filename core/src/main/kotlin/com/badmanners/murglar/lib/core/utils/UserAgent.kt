@@ -5,19 +5,19 @@ import com.badmanners.murglar.lib.core.utils.MurglarLibUtils.isAndroid
 
 object UserAgent {
 
-    private const val DEFAULT_CHROME_DESKTOP_DEVICE_DATA = "Windows NT 10.0; Win64; x64"
+    const val DEFAULT_CHROME_DESKTOP_DEVICE_DATA = "Windows NT 10.0; Win64; x64"
 
-    private const val DEFAULT_CHROME_MOBILE_DEVICE_DATA = "Linux; Android 13; Pixel 8"
-
-    @JvmField
-    val CHROME_DESKTOP_USER_AGENT = "Mozilla/5.0 (${chromeDesktop()}) AppleWebKit/537.36 (KHTML, like Gecko) " +
-            "Chrome/147.0.0.0 Safari/537.36"
+    const val DEFAULT_CHROME_MOBILE_DEVICE_DATA = "Linux; Android 13; Pixel 8"
 
     @JvmField
-    val CHROME_MOBILE_USER_AGENT = "Mozilla/5.0 (${chromeMobile()}) AppleWebKit/537.36 (KHTML, like Gecko) " +
-            "Chrome/147.0.7727.138 Mobile Safari/537.36"
+    val CHROME_DESKTOP_USER_AGENT = "Mozilla/5.0 (${desktopData()}) AppleWebKit/537.36 (KHTML, like Gecko) " +
+            "Chrome/159.0.0.0 Safari/537.36"
 
-    private fun chromeDesktop(): String = when {
+    @JvmField
+    val CHROME_MOBILE_USER_AGENT = "Mozilla/5.0 (${mobileData()}) AppleWebKit/537.36 (KHTML, like Gecko) " +
+            "Chrome/159.0.8154.113 Mobile Safari/537.36"
+
+    fun desktopData(): String = when {
         isAndroid() -> DEFAULT_CHROME_DESKTOP_DEVICE_DATA
         else -> {
             val osName = System.getProperty("os.name").orEmpty()
@@ -29,10 +29,10 @@ object UserAgent {
         }
     }
 
-    private fun chromeMobile(): String = when {
+    fun mobileData(): String = when {
         !isAndroid() -> DEFAULT_CHROME_MOBILE_DEVICE_DATA
         else -> {
-            val release = getAndroidStringField("android.os.Build\$VERSION", "RELEASE")
+            val release = getAndroidStringField($$"android.os.Build$VERSION", "RELEASE")
                 ?: DEFAULT_CHROME_MOBILE_DEVICE_DATA.substringAfter("Android ").substringBefore(';')
             val model = getAndroidStringField("android.os.Build", "MODEL")
                 ?: DEFAULT_CHROME_MOBILE_DEVICE_DATA.substringAfterLast("; ")
