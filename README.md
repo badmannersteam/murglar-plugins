@@ -24,6 +24,11 @@ Gradle plugins configure the buildscripts for you (add required repositories, pl
 metadata, apk signing, r8, artifacts naming and other), so you don't have to worry about the bundling and configuring
 the environment - just write the integration code.
 
+## Sample
+
+For complete sample and explanation see
+[murglar-plugin-sample](https://github.com/badmannersteam/murglar-plugin-sample).
+
 ## Versioning
 
 Since the plugin code is loaded into the class-loader and then executed by the host application, we have to make sure
@@ -193,8 +198,3 @@ major part.
 3. Grab your plugins:
     - JAR - `<plugin_name>-core/build/libs/murglar-plugin-<plugin_name>-<version>.jar`
     - APK - `<plugin_name>-android/build/outputs/apk/release/murglar-plugin-<plugin_name>-<version>.apk`
-
-## Sample
-
-For complete sample and explanation see
-[murglar-plugin-sample](https://github.com/badmannersteam/murglar-plugin-sample).

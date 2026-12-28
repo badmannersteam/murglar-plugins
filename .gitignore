@@ -8,3 +8,4 @@ out/
 *.log
 
 local.properties
+AGENTS.md
